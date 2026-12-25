@@ -1,0 +1,457 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "Hotel room or suite category available for reservation at GD Palace.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["suite", "deluxe", "chamber", "family"]
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "pricePerNight": {
+          "type": "number"
+        },
+        "maxGuests": {
+          "type": "number"
+        },
+        "sizeSqFt": {
+          "type": "number"
+        },
+        "amenities": {
+          "type": "array"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "totalUnits": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "category",
+        "tagline",
+        "description",
+        "pricePerNight",
+        "maxGuests",
+        "sizeSqFt",
+        "amenities",
+        "imageUrl",
+        "available",
+        "totalUnits",
+        "updatedAt"
+      ]
+    },
+    "DiningTable": {
+      "title": "DiningTable",
+      "description": "Restaurant table node on the interactive GD Palace floor plan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "zone": {
+          "type": "string",
+          "enum": ["courtyard", "pavilion", "alcove"]
+        },
+        "zoneLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "seats": {
+          "type": "number"
+        },
+        "shape": {
+          "type": "string",
+          "enum": ["round", "rect", "alcove"]
+        },
+        "posX": {
+          "type": "number"
+        },
+        "posY": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "feature": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "id",
+        "tableNumber",
+        "zone",
+        "zoneLabel",
+        "seats",
+        "shape",
+        "posX",
+        "posY",
+        "active",
+        "feature"
+      ]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Restaurant dish available for optional pre-ordering alongside table reservations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "course": {
+          "type": "string",
+          "enum": ["starters", "mains", "breads", "desserts", "beverages"]
+        },
+        "dietary": {
+          "type": "string",
+          "enum": ["veg", "non-veg"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "price": {
+          "type": "number"
+        },
+        "prepMinutes": {
+          "type": "number"
+        },
+        "signature": {
+          "type": "boolean"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "course",
+        "dietary",
+        "description",
+        "price",
+        "prepMinutes",
+        "signature",
+        "available"
+      ]
+    },
+    "TableSlotLock": {
+      "title": "TableSlotLock",
+      "description": "Public slot availability index preventing double-booking of restaurant tables without leaking guest PII.",
+      "type": "object",
+      "properties": {
+        "slotKey": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 100
+        },
+        "bookingId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "tableId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "diningDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slotKey",
+        "bookingId",
+        "userId",
+        "tableId",
+        "diningDate",
+        "timeSlot",
+        "createdAt"
+      ]
+    },
+    "UnifiedBooking": {
+      "title": "UnifiedBooking",
+      "description": "Consolidated GD Palace reservation combining hotel stay, restaurant table booking, and optional pre-ordered cuisine.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "bookingRef": {
+          "type": "string",
+          "pattern": "^GDP-[A-Z0-9]{6,10}$",
+          "maxLength": 16
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "bookingType": {
+          "type": "string",
+          "enum": ["combo", "room", "table"]
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "guestPhone": {
+          "type": "string",
+          "pattern": "^[0-9+\\-\\s]{8,18}$",
+          "maxLength": 18
+        },
+        "guestEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "specialRequests": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "hasRoom": {
+          "type": "boolean"
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "roomName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "checkInDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "checkInTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "checkOutDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "checkOutTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "nights": {
+          "type": "number"
+        },
+        "roomGuests": {
+          "type": "number"
+        },
+        "roomTotal": {
+          "type": "number"
+        },
+        "hasTable": {
+          "type": "boolean"
+        },
+        "tableId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "tableLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tableSlotKey": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "diningDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "partySize": {
+          "type": "number"
+        },
+        "preOrderItems": {
+          "type": "array"
+        },
+        "preOrderCount": {
+          "type": "number"
+        },
+        "diningTotal": {
+          "type": "number"
+        },
+        "taxesTotal": {
+          "type": "number"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "checked_in", "seated", "completed", "cancelled"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bookingRef",
+        "userId",
+        "bookingType",
+        "guestName",
+        "guestPhone",
+        "guestEmail",
+        "specialRequests",
+        "hasRoom",
+        "roomId",
+        "roomName",
+        "checkInDate",
+        "checkOutDate",
+        "nights",
+        "roomGuests",
+        "roomTotal",
+        "hasTable",
+        "tableId",
+        "tableLabel",
+        "tableSlotKey",
+        "diningDate",
+        "timeSlot",
+        "partySize",
+        "preOrderItems",
+        "preOrderCount",
+        "diningTotal",
+        "taxesTotal",
+        "grandTotal",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized GD Palace staff administrator record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["manager", "owner"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Hotel room categories and tariffs managed by admins and readable by all guests."
+    },
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/DiningTable" },
+      "description": "Interactive floor-plan tables across GD Palace dining zones."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "GD Palace restaurant menu items available for optional pre-order."
+    },
+    "/tableSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/TableSlotLock" },
+      "description": "Non-PII table reservation locks per date and meal slot."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/UnifiedBooking" },
+      "description": "Unified stay and dining bookings isolated per guest owner and accessible to admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Role registry for GD Palace administrative staff."
+    }
+  }
+}

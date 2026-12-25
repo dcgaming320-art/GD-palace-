@@ -1,0 +1,6 @@
+{
+  "name": "GD Palace — Hotel & Dining Portal",
+  "description": "Unified 2-in-1 luxury hotel and restaurant reservation platform for GD Palace, Ramchandrapur Bazar, Jatani, Jatni Town, Odisha 752050.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
